@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Open Console to see Output</h1>
+
+
+    <script>
+        let students = [];
+        let idCounter = 1;
+
+        function addStudent(name, marks) {
+            let grade;
+
+            if (marks >= 80) {
+                grade = "A++";
+            }
+            else if (marks >= 70) {
+                grade = "A";
+            }
+            else if (marks >= 60) {
+                grade = "B+";
+            }
+            else {
+                grade = "Fail";
+            }
+
+            let student = {
+                id: idCounter++,
+                name: name,
+                marks: marks,
+                grade: grade
+            };
+
+            students.push(student);
+            return student;
+        }
+
+        function findStudent(id) {
+            let result;
+
+            switch (true) {
+                case students.length === 0:
+                    result = "No Students Found";
+                    break;
+                default:
+                    result = students.find(student => student.id === id) || "Student Not Found";
+            }
+
+            return result;
+        }
+
+        function showStudents() {
+            console.log("---------- Students ----------");
+
+            for (let i = 0; i < students.length; i++) {
+                console.log(`${students[i].id} . ${students[i].name} - Marks : ${students[i].marks}, Grade : ${students[i].grade} .`);
+            };
+        }
+
+        function showPassedStudents() {
+            console.log("-----Passed Students -----");
+
+            for (let i = 0; i < students.length; i++) {
+                if (students[i].grade !== "Fail") {
+                    console.log(`${students[i].id}. ${students[i].name} - Marks: ${students[i].marks}, Grade: ${students[i].grade}`);
+                }
+            }
+        }
+
+        function showTopper() {
+            if (students.length === 0) {
+                console.log("No Students Available");
+                return;
+            }
+
+            let topper = students[0];
+
+            for (let i = 1; i < students.length; i++) {
+                if (students[i].marks > topper.marks) {
+                    topper = students[i];
+                }
+            }
+
+            console.log("---------- First Position Student ----------");
+            console.log(`${topper.name} - Marks: ${topper.marks}, Grade: ${topper.grade}`);
+        }
+
+        function totalMarks() {
+            let total = 0;
+
+            for (let i = 0; i < students.length; i++) {
+                total += students[i].marks;
+            };
+
+            return total;
+        }
+
+        function showMessage() {
+            let printed = false;
+
+            do {
+                console.log("Welcome to Student Grade Management System");
+                printed = true;
+            } while (!printed);
+        }
+
+        function showStudentDetails(student) {
+            console.log("---------- Student Details ----------");
+
+            for (let key in student) {
+                console.log(`${key} : ${student[key]}`);
+            }
+        }
+
+        let deleteStudents = function () {
+            let before = students.length;
+            students = students.filter(student => student.grade !== "Fail");
+            let after = students.length;
+
+            if (before === after) {
+                return "No Failed Students Found";
+            }
+            else {
+                return `${before - after} Failed Student(s) Deleted`;
+            }
+        };
+
+        let averageMarks = () => {
+            if (students.length === 0) return 0;
+            return totalMarks() / students.length;
+        }
+
+        showMessage();
+
+        addStudent("Saiful", 85);
+        addStudent("Hasib", 90);
+        addStudent("Kamal", 50);
+
+        showStudents();
+        showPassedStudents();
+        showTopper();
+
+        console.log("Total Marks:", totalMarks());
+        console.log("Average Marks:", averageMarks());
+
+        console.log(findStudent(2));
+        showStudentDetails(students[0]);
+
+        console.log(deleteStudents());
+        showStudents();
+    </script>
+</body>
+
+</html>
